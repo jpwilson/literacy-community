@@ -4,49 +4,58 @@ import { Link } from 'react-router-dom';
 export default function MemberCard({ member, scores }) {
   const user = member.user;
   const district = member.district;
+  const initials = `${user.first_name?.[0] || 'U'}${user.last_name?.[0] || ''}`;
 
   return (
-    <div className="member-card">
-      <div className="member-card-header">
-        <div className="member-avatar">
-          {(user.first_name?.[0] || 'U')}{(user.last_name?.[0] || '')}
+    <div className="neo-card hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0px_0px_#2d2f2f] transition-all">
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-12 h-12 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-lg border-3 border-neo-black flex-shrink-0">
+          {initials}
         </div>
         <div>
-          <h4 className="member-name">
-            <Link to={`/members/${member.id}`}>
+          <h4 className="font-headline font-black text-lg uppercase leading-tight">
+            <Link to={`/members/${member.id}`} className="text-neo-black no-underline hover:text-neo-pink-dark hover:no-underline">
               {user.first_name} {user.last_name}
             </Link>
           </h4>
-          <p className="member-role">{member.role_title}</p>
+          <p className="text-neo-muted text-sm font-headline font-bold">{member.role_title}</p>
         </div>
       </div>
+
       {district && (
-        <p className="member-district">
-          {district.name}, {district.state}
-          <span className="badge badge-type">{district.district_type}</span>
-          <span className="badge badge-size">{district.size_category}</span>
-        </p>
+        <div className="flex items-center flex-wrap gap-2 mb-3">
+          <span className="text-sm font-body">{district.name}, {district.state}</span>
+          <span className="neo-badge bg-neo-cyan">{district.district_type}</span>
+          <span className="neo-badge bg-neo-yellow">{district.size_category}</span>
+        </div>
       )}
+
       {member.problem_statements && member.problem_statements.length > 0 && (
-        <div className="member-problems">
+        <div className="flex flex-wrap gap-2 mb-3">
           {member.problem_statements.slice(0, 3).map((ps) => (
-            <span key={ps.id} className="problem-tag">{ps.title}</span>
+            <span key={ps.id} className="neo-sticker bg-neo-bg text-xs">{ps.title}</span>
           ))}
           {member.problem_statements.length > 3 && (
-            <span className="problem-tag problem-tag-more">+{member.problem_statements.length - 3} more</span>
+            <span className="neo-sticker bg-neo-surface text-xs italic">+{member.problem_statements.length - 3} more</span>
           )}
         </div>
       )}
+
       {scores && (
-        <div className="match-scores">
-          <div className="score-bar">
-            <span>Overall Match</span>
-            <div className="score-fill" style={{ width: `${scores.overall * 100}%` }}>
-              {Math.round(scores.overall * 100)}%
+        <div className="mt-3 pt-3 border-t-3 border-neo-black">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="font-headline font-bold text-xs uppercase min-w-[80px]">Overall</span>
+            <div className="flex-1 bg-neo-surface border-2 border-neo-black h-6">
+              <div
+                className="neo-score-bar bg-neo-pink"
+                style={{ width: `${Math.max(scores.overall * 100, 8)}%` }}
+              >
+                {Math.round(scores.overall * 100)}%
+              </div>
             </div>
           </div>
-          <div className="score-details">
-            <span>Demographics: {Math.round(scores.demographic_similarity * 100)}%</span>
+          <div className="flex gap-4 text-xs text-neo-muted font-headline font-bold">
+            <span>Demo: {Math.round(scores.demographic_similarity * 100)}%</span>
             <span>Problems: {Math.round(scores.problem_overlap * 100)}%</span>
           </div>
         </div>

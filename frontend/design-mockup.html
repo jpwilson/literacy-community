@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile: Dr. Elara Thorne | Literacy Leaders</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary-container": "#fdd400",
+        "tertiary": "#00666d",
+        "primary": "#6d5a00",
+        "secondary": "#b30066",
+        "tertiary-container": "#00eefc",
+        "secondary-container": "#ffc1d5",
+        "surface": "#f6f6f6",
+        "on-surface": "#2d2f2f",
+        "on-surface-variant": "#5a5c5c",
+        "error": "#b02500",
+        "error-container": "#f95630",
+      },
+      fontFamily: {
+        "headline": ["Lexend"],
+        "body": ["Inter"],
+      },
+      borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+body { font-family: 'Inter', sans-serif; background-color: #f6f6f6; }
+h1, h2, h3 { font-family: 'Lexend', sans-serif; }
+.neo-shadow { box-shadow: 6px 6px 0px 0px rgba(45,47,47,1); }
+.neo-shadow-sm { box-shadow: 4px 4px 0px 0px rgba(45,47,47,1); }
+.neo-checkbox { appearance: none; width: 24px; height: 24px; border: 3px solid #2d2f2f; background-color: #ffffff; cursor: pointer; position: relative; }
+.neo-checkbox:checked { background-color: #00eefc; }
+.neo-checkbox:checked::after { content: '\2713'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #2d2f2f; font-weight: 900; }
+</style>
+</head>
+<body class="text-on-surface antialiased pb-24">
+<!-- This is the original design mockup provided by the frontend designer -->
+<!-- See the React implementation in src/components/ -->
+<p style="text-align:center;padding:2rem;font-family:Lexend;font-weight:800;font-size:1.5rem;">
+  DESIGN REFERENCE — See React app for live implementation
+</p>
+</body></html>

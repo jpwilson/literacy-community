@@ -69,91 +69,132 @@ export default function AdminDashboard() {
     }
   };
 
-  if (loading) return <div className="loading">Loading admin dashboard...</div>;
-  if (error) return <div className="error-message" style={{ margin: '2rem' }}>{error}</div>;
+  if (loading) return (
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <div className="neo-card text-center animate-pulse">
+        <p className="font-headline font-bold uppercase">Loading admin dashboard...</p>
+      </div>
+    </div>
+  );
+
+  if (error) return (
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <div className="bg-neo-error-bg text-white border-4 border-neo-black p-6 neo-shadow font-headline font-bold text-lg">
+        {error}
+      </div>
+    </div>
+  );
 
   return (
-    <div className="admin-dashboard">
-      <h1>Admin Moderation</h1>
+    <div className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-8">
+      <div className="mb-6">
+        <div className="inline-block bg-neo-error-bg text-white px-4 py-1 font-headline font-bold text-sm border-2 border-neo-black mb-3">
+          ADMIN
+        </div>
+        <h1 className="text-4xl md:text-5xl font-black font-headline tracking-tighter uppercase">Moderation</h1>
+      </div>
 
-      <div className="admin-controls">
-        <label className="toggle-label">
+      {/* Controls */}
+      <div className="mb-6">
+        <label className="flex items-center gap-3 cursor-pointer font-headline font-bold uppercase text-sm">
           <input
             type="checkbox"
             checked={flaggedOnly}
             onChange={() => setFlaggedOnly(!flaggedOnly)}
+            className="neo-checkbox"
           />
           Show flagged only
         </label>
       </div>
 
-      <div className="admin-layout">
-        <div className="admin-sidebar">
-          <h3>Conversations ({conversations.length})</h3>
-          {conversations.map((conv) => (
-            <div
-              key={conv.id}
-              className={`admin-conv-item ${selected?.id === conv.id ? 'active' : ''}`}
-              onClick={() => viewConversation(conv.id)}
-            >
-              <div className="admin-conv-header">
-                <span>#{conv.id}</span>
-                {conv.is_flagged && <span className="badge badge-flag">Flagged</span>}
+      <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-6 min-h-[500px]">
+        {/* Sidebar */}
+        <div className="neo-card overflow-y-auto max-h-[70vh] p-4">
+          <h3 className="font-headline font-black text-lg uppercase mb-4">
+            Conversations ({conversations.length})
+          </h3>
+          <div className="space-y-2">
+            {conversations.map((conv) => (
+              <div
+                key={conv.id}
+                className={`p-3 border-3 border-neo-black cursor-pointer transition-all ${
+                  selected?.id === conv.id
+                    ? 'bg-neo-yellow neo-shadow-sm'
+                    : 'bg-white hover:bg-neo-cyan'
+                }`}
+                onClick={() => viewConversation(conv.id)}
+              >
+                <div className="flex justify-between items-center mb-1">
+                  <span className="font-headline font-bold text-sm">#{conv.id}</span>
+                  {conv.is_flagged && <span className="neo-badge bg-neo-error-bg text-white text-[10px]">Flagged</span>}
+                </div>
+                <div className="text-sm font-body text-neo-muted">
+                  {conv.participants.map((p) => p.full_name).join(', ')}
+                </div>
+                <div className="text-xs text-neo-outline font-headline mt-1">
+                  {new Date(conv.updated_at).toLocaleDateString()}
+                </div>
               </div>
-              <div className="admin-conv-participants">
-                {conv.participants.map((p) => p.full_name).join(', ')}
-              </div>
-              <div className="admin-conv-date">
-                {new Date(conv.updated_at).toLocaleDateString()}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        <div className="admin-main">
+        {/* Main */}
+        <div className="neo-card p-6">
           {selected ? (
             <>
-              <div className="admin-conv-detail-header">
-                <h3>Conversation #{selected.id}</h3>
+              <div className="flex justify-between items-center mb-4 pb-4 border-b-4 border-neo-black">
+                <h3 className="font-headline font-black text-xl uppercase">Conversation #{selected.id}</h3>
                 <button
-                  className={`btn btn-sm ${selected.is_flagged ? 'btn-danger' : 'btn-outline'}`}
+                  className={`neo-btn neo-btn-sm ${selected.is_flagged ? 'neo-btn-danger' : 'neo-btn-outline'}`}
                   onClick={() => toggleFlag(selected.id, selected.is_flagged)}
                 >
                   {selected.is_flagged ? 'Unflag' : 'Flag'}
                 </button>
               </div>
-              <div className="admin-messages">
+
+              <div className="max-h-[400px] overflow-y-auto mb-4 flex flex-col gap-3">
                 {messages.map((msg) => (
-                  <div key={msg.id} className={`message ${msg.is_moderation ? 'message-moderator' : ''}`}>
-                    <div className="message-header">
-                      <strong>{msg.sender_name}{msg.is_moderation ? ' (Moderator)' : ''}</strong>
-                      <span className="message-time">
+                  <div
+                    key={msg.id}
+                    className={`border-3 border-neo-black p-3 max-w-full ${
+                      msg.is_moderation ? 'bg-neo-cyan' : 'bg-white'
+                    }`}
+                  >
+                    <div className="flex justify-between gap-4 mb-1">
+                      <strong className="font-headline font-bold text-sm uppercase">
+                        {msg.sender_name}{msg.is_moderation ? ' (Moderator)' : ''}
+                      </strong>
+                      <span className="text-xs text-neo-outline">
                         {new Date(msg.timestamp).toLocaleString()}
                       </span>
                     </div>
-                    <div className="message-content">{msg.content}</div>
+                    <div className="text-sm whitespace-pre-wrap">{msg.content}</div>
                   </div>
                 ))}
               </div>
-              <div className="admin-moderate">
+
+              <div className="flex gap-3 pt-4 border-t-4 border-neo-black">
                 <textarea
                   value={moderatorMsg}
                   onChange={(e) => setModeratorMsg(e.target.value)}
                   placeholder="Enter conversation as moderator..."
                   rows={2}
+                  className="neo-input flex-1"
                 />
                 <button
                   onClick={sendModeratorMessage}
-                  className="btn btn-primary"
+                  className="neo-btn neo-btn-secondary self-end"
                   disabled={!moderatorMsg.trim()}
                 >
-                  Send as Moderator
+                  Send
                 </button>
               </div>
             </>
           ) : (
-            <div className="empty-state">
-              <p>Select a conversation to review</p>
+            <div className="flex flex-col items-center justify-center h-full text-neo-muted">
+              <span className="material-symbols-outlined text-6xl mb-4">admin_panel_settings</span>
+              <p className="font-headline font-bold uppercase">Select a conversation to review</p>
             </div>
           )}
         </div>

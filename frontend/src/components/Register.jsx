@@ -51,66 +51,88 @@ export default function Register() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card auth-card-wide">
-        <h2>Join the Community</h2>
-        <p className="auth-subtitle">Connect with literacy leaders across the nation</p>
-        {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-row">
-            <div className="form-group">
-              <label>First Name</label>
-              <input name="first_name" value={form.first_name} onChange={handleChange} required />
-            </div>
-            <div className="form-group">
-              <label>Last Name</label>
-              <input name="last_name" value={form.last_name} onChange={handleChange} required />
-            </div>
+    <div className="min-h-screen bg-neo-bg py-8 px-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="neo-card relative">
+          <div className="absolute -top-5 -right-5 bg-neo-pink px-5 py-2 border-3 border-neo-black font-headline font-black text-white uppercase text-sm rotate-3">
+            Join Us
           </div>
-          <div className="form-row">
-            <div className="form-group">
-              <label>Username</label>
-              <input name="username" value={form.username} onChange={handleChange} required />
+
+          <h2 className="font-headline font-black text-3xl uppercase mb-2 mt-2">Join the Community</h2>
+          <p className="text-neo-muted mb-6 font-body">Connect with literacy leaders across the nation</p>
+
+          {error && (
+            <div className="bg-neo-error-bg text-white border-3 border-neo-black p-3 mb-4 font-headline font-bold text-sm neo-shadow-sm">
+              {error}
             </div>
-            <div className="form-group">
-              <label>Email</label>
-              <input name="email" type="email" value={form.email} onChange={handleChange} required />
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-headline font-bold text-xs uppercase mb-2">First Name</label>
+                <input name="first_name" value={form.first_name} onChange={handleChange} required className="neo-input" />
+              </div>
+              <div>
+                <label className="block font-headline font-bold text-xs uppercase mb-2">Last Name</label>
+                <input name="last_name" value={form.last_name} onChange={handleChange} required className="neo-input" />
+              </div>
             </div>
-          </div>
-          <div className="form-group">
-            <label>Password</label>
-            <input name="password" type="password" value={form.password} onChange={handleChange} required minLength={8} />
-          </div>
-          <div className="form-row">
-            <div className="form-group">
-              <label>District</label>
-              <select name="district_id" value={form.district_id} onChange={handleChange}>
-                <option value="">-- Select District --</option>
-                {districts.map((d) => (
-                  <option key={d.id} value={d.id}>{d.name}, {d.state}</option>
-                ))}
-              </select>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-headline font-bold text-xs uppercase mb-2">Username</label>
+                <input name="username" value={form.username} onChange={handleChange} required className="neo-input" />
+              </div>
+              <div>
+                <label className="block font-headline font-bold text-xs uppercase mb-2">Email</label>
+                <input name="email" type="email" value={form.email} onChange={handleChange} required className="neo-input" />
+              </div>
             </div>
-            <div className="form-group">
-              <label>Role / Title</label>
-              <input name="role_title" value={form.role_title} onChange={handleChange} placeholder="e.g., Director of Literacy" />
+
+            <div>
+              <label className="block font-headline font-bold text-xs uppercase mb-2">Password</label>
+              <input name="password" type="password" value={form.password} onChange={handleChange} required minLength={8} className="neo-input" />
             </div>
-          </div>
-          <div className="form-group">
-            <label>Bio</label>
-            <textarea name="bio" value={form.bio} onChange={handleChange} rows={3} placeholder="Tell us about your work in literacy..." />
-          </div>
-          <div className="form-group">
-            <label>Select Your Literacy Challenges</label>
-            <ProblemStatementSelector selected={form.problem_statement_ids} onChange={handleProblemsChange} />
-          </div>
-          <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-            {loading ? 'Creating account...' : 'Create Account'}
-          </button>
-        </form>
-        <p className="auth-footer">
-          Already a member? <Link to="/login">Sign in</Link>
-        </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-headline font-bold text-xs uppercase mb-2">District</label>
+                <select name="district_id" value={form.district_id} onChange={handleChange} className="neo-input">
+                  <option value="">-- Select District --</option>
+                  {districts.map((d) => (
+                    <option key={d.id} value={d.id}>{d.name}, {d.state}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block font-headline font-bold text-xs uppercase mb-2">Role / Title</label>
+                <input name="role_title" value={form.role_title} onChange={handleChange} placeholder="e.g., Director of Literacy" className="neo-input" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-headline font-bold text-xs uppercase mb-2">Bio</label>
+              <textarea name="bio" value={form.bio} onChange={handleChange} rows={3} placeholder="Tell us about your work in literacy..." className="neo-input" />
+            </div>
+
+            <div>
+              <label className="block font-headline font-bold text-xs uppercase mb-2">Select Your Literacy Challenges</label>
+              <ProblemStatementSelector selected={form.problem_statement_ids} onChange={handleProblemsChange} />
+            </div>
+
+            <button type="submit" className="neo-btn neo-btn-primary w-full justify-center text-lg py-3" disabled={loading}>
+              {loading ? 'Creating account...' : 'Create Account'}
+            </button>
+          </form>
+
+          <p className="text-center mt-6 font-body text-neo-muted">
+            Already a member?{' '}
+            <Link to="/login" className="text-neo-pink font-bold underline decoration-4 hover:bg-neo-pink-light">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

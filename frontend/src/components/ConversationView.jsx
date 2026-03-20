@@ -16,7 +16,6 @@ export default function ConversationView() {
     try {
       const res = await api.get(`/messaging/conversations/${id}/messages/`);
       setMessages(res.data.results || res.data);
-      // Mark as read
       api.post(`/messaging/conversations/${id}/read/`).catch(() => {});
     } catch {
       setMessages([]);
@@ -27,7 +26,7 @@ export default function ConversationView() {
 
   useEffect(() => {
     fetchMessages();
-    const interval = setInterval(fetchMessages, 5000); // Poll every 5s
+    const interval = setInterval(fetchMessages, 5000);
     return () => clearInterval(interval);
   }, [id]);
 
@@ -59,44 +58,59 @@ export default function ConversationView() {
     }
   };
 
-  if (loading) return <div className="loading">Loading messages...</div>;
+  if (loading) return (
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="neo-card text-center animate-pulse">
+        <p className="font-headline font-bold uppercase">Loading messages...</p>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="conversation-view">
-      <div className="messages-container">
+    <div className="max-w-4xl mx-auto px-4 py-4 pb-28 md:pb-4 flex flex-col" style={{ height: 'calc(100vh - 90px)' }}>
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto py-4 flex flex-col gap-3">
         {messages.length === 0 ? (
-          <p className="empty-state">No messages yet. Start the conversation!</p>
+          <div className="neo-card text-center my-auto">
+            <span className="material-symbols-outlined text-5xl text-neo-muted">chat_bubble_outline</span>
+            <p className="font-headline font-bold uppercase mt-2">No messages yet. Start the conversation!</p>
+          </div>
         ) : (
           messages.map((msg) => (
             <div
               key={msg.id}
-              className={`message ${msg.sender === user?.id ? 'message-sent' : 'message-received'} ${msg.is_moderation ? 'message-moderator' : ''}`}
+              className={`neo-message ${
+                msg.sender === user?.id ? 'neo-message-sent' : 'neo-message-received'
+              } ${msg.is_moderation ? 'neo-message-moderator' : ''}`}
             >
-              <div className="message-header">
-                <span className="message-sender">
+              <div className="flex justify-between gap-4 mb-1">
+                <span className="font-headline font-bold text-xs uppercase opacity-80">
                   {msg.sender_name}
                   {msg.is_moderation && ' (Moderator)'}
                 </span>
-                <span className="message-time">
+                <span className="text-xs opacity-60">
                   {new Date(msg.timestamp).toLocaleString()}
                 </span>
               </div>
-              <div className="message-content">{msg.content}</div>
+              <div className="text-sm whitespace-pre-wrap">{msg.content}</div>
             </div>
           ))
         )}
         <div ref={messagesEndRef} />
       </div>
-      <div className="message-input">
+
+      {/* Input */}
+      <div className="flex gap-3 pt-4 border-t-4 border-neo-black">
         <textarea
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type a message... (Enter to send)"
           rows={2}
+          className="neo-input flex-1"
         />
-        <button onClick={handleSend} className="btn btn-primary" disabled={sending || !newMessage.trim()}>
-          {sending ? '...' : 'Send'}
+        <button onClick={handleSend} className="neo-btn neo-btn-primary self-end" disabled={sending || !newMessage.trim()}>
+          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>send</span>
         </button>
       </div>
     </div>

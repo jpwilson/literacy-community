@@ -18,21 +18,19 @@ function PrivateRoute({ children }) {
 
 export default function App() {
   return (
-    <div className="app">
+    <div className="min-h-screen bg-neo-bg">
       <Navbar />
-      <main className="main-content">
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
-          <Route path="/search" element={<PrivateRoute><MemberSearch /></PrivateRoute>} />
-          <Route path="/members/:id" element={<PrivateRoute><MemberProfile /></PrivateRoute>} />
-          <Route path="/messages" element={<PrivateRoute><Messaging /></PrivateRoute>} />
-          <Route path="/messages/:id" element={<PrivateRoute><ConversationView /></PrivateRoute>} />
-          <Route path="/admin" element={<PrivateRoute><AdminDashboard /></PrivateRoute>} />
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-      </main>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+        <Route path="/search" element={<PrivateRoute><MemberSearch /></PrivateRoute>} />
+        <Route path="/members/:id" element={<PrivateRoute><MemberProfile /></PrivateRoute>} />
+        <Route path="/messages" element={<PrivateRoute><Messaging /></PrivateRoute>} />
+        <Route path="/messages/:id" element={<PrivateRoute><ConversationView /></PrivateRoute>} />
+        <Route path="/admin" element={<PrivateRoute><AdminDashboard /></PrivateRoute>} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
     </div>
   );
 }

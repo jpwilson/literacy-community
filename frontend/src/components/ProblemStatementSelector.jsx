@@ -19,9 +19,12 @@ export default function ProblemStatementSelector({ selected, onChange }) {
   };
 
   return (
-    <div className="problem-selector">
+    <div className="flex flex-wrap gap-2">
       {problems.map((p) => (
-        <label key={p.id} className={`problem-chip ${selected.includes(p.id) ? 'selected' : ''}`}>
+        <label
+          key={p.id}
+          className={`neo-chip ${selected.includes(p.id) ? 'selected' : ''}`}
+        >
           <input
             type="checkbox"
             checked={selected.includes(p.id)}

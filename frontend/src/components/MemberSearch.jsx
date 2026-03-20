@@ -35,23 +35,35 @@ export default function MemberSearch() {
     }
   };
 
-  // Load initial results
   useEffect(() => {
     handleSearch();
   }, []);
 
   return (
-    <div className="search-page">
-      <h1>Find Literacy Leaders</h1>
-      <p className="section-subtitle">Search by demographics and shared challenges</p>
+    <div className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-8">
+      <div className="mb-8">
+        <div className="inline-block bg-neo-cyan text-neo-black px-4 py-1 font-headline font-bold text-sm border-2 border-neo-black mb-3">
+          SEARCH
+        </div>
+        <h1 className="text-4xl md:text-5xl font-black font-headline tracking-tighter uppercase">
+          Find Literacy Leaders
+        </h1>
+        <p className="text-neo-muted mt-1">Search by demographics and shared challenges</p>
+      </div>
 
-      <div className="search-filters">
-        <div className="filter-row">
-          <div className="form-group">
-            <label>District Type</label>
+      {/* Filters */}
+      <div className="neo-card mb-8 relative">
+        <div className="absolute -top-4 -right-4 bg-neo-yellow px-4 py-1 border-2 border-neo-black font-headline font-black uppercase text-xs rotate-3">
+          Filters
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          <div>
+            <label className="block font-headline font-bold text-xs uppercase mb-2">District Type</label>
             <select
               value={filters.district_type}
               onChange={(e) => setFilters({ ...filters, district_type: e.target.value })}
+              className="neo-input"
             >
               <option value="">All Types</option>
               <option value="urban">Urban</option>
@@ -59,29 +71,32 @@ export default function MemberSearch() {
               <option value="rural">Rural</option>
             </select>
           </div>
-          <div className="form-group">
-            <label>Min Students</label>
+          <div>
+            <label className="block font-headline font-bold text-xs uppercase mb-2">Min Students</label>
             <input
               type="number"
               value={filters.min_students}
               onChange={(e) => setFilters({ ...filters, min_students: e.target.value })}
               placeholder="e.g., 1000"
+              className="neo-input"
             />
           </div>
-          <div className="form-group">
-            <label>Max Students</label>
+          <div>
+            <label className="block font-headline font-bold text-xs uppercase mb-2">Max Students</label>
             <input
               type="number"
               value={filters.max_students}
               onChange={(e) => setFilters({ ...filters, max_students: e.target.value })}
               placeholder="e.g., 100000"
+              className="neo-input"
             />
           </div>
-          <div className="form-group">
-            <label>Min Match Score</label>
+          <div>
+            <label className="block font-headline font-bold text-xs uppercase mb-2">Min Match Score</label>
             <select
               value={filters.min_score}
               onChange={(e) => setFilters({ ...filters, min_score: e.target.value })}
+              className="neo-input"
             >
               <option value="0">Show All</option>
               <option value="0.1">10%+</option>
@@ -92,22 +107,25 @@ export default function MemberSearch() {
           </div>
         </div>
 
-        <div className="form-group">
-          <label>Filter by Challenges</label>
+        <div className="mb-4">
+          <label className="block font-headline font-bold text-xs uppercase mb-2">Filter by Challenges</label>
           <ProblemStatementSelector
             selected={filters.problem_ids}
             onChange={(ids) => setFilters({ ...filters, problem_ids: ids })}
           />
         </div>
 
-        <button onClick={handleSearch} className="btn btn-primary" disabled={loading}>
+        <button onClick={handleSearch} className="neo-btn neo-btn-primary" disabled={loading}>
+          <span className="material-symbols-outlined">search</span>
           {loading ? 'Searching...' : 'Search'}
         </button>
       </div>
 
       {searched && (
-        <div className="search-results">
-          <h2>{results.length} Result{results.length !== 1 ? 's' : ''}</h2>
+        <div>
+          <h2 className="font-headline font-black text-2xl uppercase mb-4">
+            {results.length} Result{results.length !== 1 ? 's' : ''}
+          </h2>
           <MatchResults results={results} />
         </div>
       )}
