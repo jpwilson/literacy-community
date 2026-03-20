@@ -5,12 +5,13 @@ import des1 from '../des1.png';
 import read1 from '../read1.png';
 
 const DEMO_ACCOUNTS = [
-  { username: 'maria_garcia', role: 'Director of Literacy', district: 'Chicago Public Schools, IL' },
-  { username: 'james_wilson', role: 'Curriculum Coordinator', district: 'Naperville CUSD 203, IL' },
-  { username: 'aisha_johnson', role: 'Asst. Superintendent', district: 'Houston ISD, TX' },
-  { username: 'david_chen', role: 'Literacy Coach Lead', district: 'Irvine USD, CA' },
-  { username: 'sarah_miller', role: 'Reading Specialist', district: 'Harlan County Schools, KY' },
-  { username: 'admin_user', role: 'Platform Admin', district: 'Admin / Moderator' },
+  { username: 'maria_garcia', role: 'Director of Literacy', district: 'Chicago Public Schools' },
+  { username: 'patricia_williams', role: 'Dir. Early Childhood Literacy', district: 'Miami-Dade' },
+  { username: 'joshua_king', role: 'Indigenous Literacy Coord.', district: 'Pine Ridge SD' },
+  { username: 'linda_martinez', role: 'Bilingual Literacy Coord.', district: 'Houston ISD' },
+  { username: 'stephanie_wright', role: 'Rural Literacy Outreach Dir.', district: 'Appalachian SD' },
+  { username: 'elizabeth_white', role: 'Literacy Curriculum Designer', district: 'Boston PS' },
+  { username: 'admin_user', role: 'Platform Admin', district: 'Moderator' },
 ];
 
 const DEMO_PASSWORD = 'testpass123';
