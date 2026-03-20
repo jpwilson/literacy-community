@@ -26,8 +26,8 @@ class MemberProblemStatementSerializer(serializers.ModelSerializer):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["id", "username", "email", "first_name", "last_name"]
-        read_only_fields = ["id"]
+        fields = ["id", "username", "email", "first_name", "last_name", "is_staff"]
+        read_only_fields = ["id", "is_staff"]
 
 
 class MemberProfileSerializer(serializers.ModelSerializer):
@@ -44,6 +44,8 @@ class MemberProfileSerializer(serializers.ModelSerializer):
         source="memberproblemstatement_set", many=True, read_only=True
     )
 
+    avatar_url = serializers.SerializerMethodField()
+
     class Meta:
         model = MemberProfile
         fields = [
@@ -53,6 +55,8 @@ class MemberProfileSerializer(serializers.ModelSerializer):
             "district_id",
             "role_title",
             "bio",
+            "avatar",
+            "avatar_url",
             "years_in_education",
             "phone",
             "problem_statements",
@@ -61,6 +65,15 @@ class MemberProfileSerializer(serializers.ModelSerializer):
             "joined_at",
         ]
         read_only_fields = ["joined_at"]
+        extra_kwargs = {"avatar": {"write_only": True, "required": False}}
+
+    def get_avatar_url(self, obj):
+        if obj.avatar:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.avatar.url)
+            return obj.avatar.url
+        return None
 
 
 class MemberProfileSummarySerializer(serializers.ModelSerializer):

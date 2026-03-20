@@ -32,6 +32,7 @@ class MemberProfile(models.Model):
         help_text="e.g., Director of Literacy, Curriculum Coordinator",
     )
     bio = models.TextField(blank=True)
+    avatar = models.ImageField(upload_to="avatars/", null=True, blank=True)
     years_in_education = models.PositiveIntegerField(null=True, blank=True)
     phone = models.CharField(max_length=20, blank=True)
     problem_statements = models.ManyToManyField(

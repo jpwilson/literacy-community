@@ -1,5 +1,6 @@
 from rest_framework import viewsets, generics, permissions, status
 from rest_framework.decorators import action
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
 from django.contrib.auth.models import User
@@ -30,6 +31,7 @@ class RegisterView(generics.CreateAPIView):
                     "email": user.email,
                     "first_name": user.first_name,
                     "last_name": user.last_name,
+                    "is_staff": user.is_staff,
                 },
             },
             status=status.HTTP_201_CREATED,
@@ -48,6 +50,7 @@ class MemberProfileViewSet(viewsets.ModelViewSet):
         "problem_statements"
     )
     serializer_class = MemberProfileSerializer
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def get_queryset(self):
         qs = super().get_queryset()
@@ -61,9 +64,22 @@ class MemberProfileViewSet(viewsets.ModelViewSet):
         if request.method == "GET":
             serializer = self.get_serializer(profile)
             return Response(serializer.data)
+
+        # Handle user fields (first_name, last_name) if provided
+        user_data = {}
+        for field in ["first_name", "last_name"]:
+            if field in request.data:
+                user_data[field] = request.data[field]
+        if user_data:
+            for key, val in user_data.items():
+                setattr(request.user, key, val)
+            request.user.save()
+
         serializer = self.get_serializer(profile, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
+        # Re-serialize to get updated user data
+        serializer = self.get_serializer(profile)
         return Response(serializer.data)
 
     @action(detail=False, methods=["post", "put"], url_path="me/problems")

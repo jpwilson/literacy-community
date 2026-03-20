@@ -22,6 +22,12 @@ export function AuthProvider({ children }) {
     try {
       const res = await api.get('/members/profiles/me/');
       setProfile(res.data);
+      // Keep user data in sync with profile
+      if (res.data.user) {
+        const userData = res.data.user;
+        localStorage.setItem('user', JSON.stringify(userData));
+        setUser(userData);
+      }
     } catch {
       // Profile may not exist yet
     }

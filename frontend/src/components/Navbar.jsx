@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
-  const { user, token, logout } = useAuth();
+  const { user, token, profile, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,12 +14,17 @@ export default function Navbar() {
   };
 
   const isActive = (path) => location.pathname === path;
+  const isAdmin = user?.is_staff;
+
+  const displayName = user?.first_name
+    ? `${user.first_name} ${user.last_name || ''}`.trim()
+    : user?.username || '';
 
   const navLinks = token ? [
     { to: '/', label: 'Dashboard', icon: 'space_dashboard' },
     { to: '/search', label: 'Find Members', icon: 'person_search' },
     { to: '/messages', label: 'Messages', icon: 'chat' },
-    { to: '/admin', label: 'Admin', icon: 'admin_panel_settings' },
+    ...(isAdmin ? [{ to: '/admin', label: 'Moderation', icon: 'admin_panel_settings' }] : []),
   ] : [
     { to: '/login', label: 'Login', icon: 'login' },
     { to: '/register', label: 'Register', icon: 'person_add' },
@@ -47,9 +52,20 @@ export default function Navbar() {
           ))}
           {token && (
             <>
-              <span className="text-sm font-bold opacity-70">
-                {user?.first_name || user?.username}
-              </span>
+              <Link
+                to="/profile"
+                className={`flex items-center gap-2 text-neo-black no-underline hover:no-underline px-2 py-1 transition-all ${
+                  isActive('/profile') ? 'font-bold border-b-4 border-neo-black' : 'hover:bg-neo-cyan'
+                }`}
+              >
+                <span className="material-symbols-outlined text-xl">account_circle</span>
+                <span className="text-sm font-bold">{displayName}</span>
+                {isAdmin && (
+                  <span className="bg-neo-pink text-white text-[10px] px-1.5 py-0.5 border border-neo-black font-black">
+                    ADMIN
+                  </span>
+                )}
+              </Link>
               <button onClick={handleLogout} className="neo-btn neo-btn-sm neo-btn-outline">
                 Logout
               </button>
@@ -79,9 +95,21 @@ export default function Navbar() {
             </Link>
           ))}
           {token && (
-            <button onClick={() => { handleLogout(); setMenuOpen(false); }} className="neo-btn neo-btn-secondary w-full justify-center mt-4">
-              Logout
-            </button>
+            <>
+              <Link
+                to="/profile"
+                onClick={() => setMenuOpen(false)}
+                className={`flex items-center gap-3 text-neo-black no-underline font-headline font-bold text-lg uppercase p-3 border-3 border-neo-black ${
+                  isActive('/profile') ? 'bg-neo-yellow neo-shadow-sm' : 'bg-white hover:bg-neo-cyan'
+                }`}
+              >
+                <span className="material-symbols-outlined">account_circle</span>
+                My Profile
+              </Link>
+              <button onClick={() => { handleLogout(); setMenuOpen(false); }} className="neo-btn neo-btn-secondary w-full justify-center mt-4">
+                Logout
+              </button>
+            </>
           )}
         </div>
       )}
@@ -89,7 +117,12 @@ export default function Navbar() {
       {/* Mobile bottom nav */}
       {token && (
         <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white border-t-4 border-neo-black shadow-[0px_-6px_0px_0px_rgba(45,47,47,1)]">
-          {navLinks.slice(0, 4).map((link) => (
+          {[
+            { to: '/', icon: 'space_dashboard', label: 'Home' },
+            { to: '/search', icon: 'person_search', label: 'Search' },
+            { to: '/messages', icon: 'chat', label: 'Messages' },
+            { to: '/profile', icon: 'account_circle', label: 'Profile' },
+          ].map((link) => (
             <Link
               key={link.to}
               to={link.to}
@@ -102,7 +135,7 @@ export default function Navbar() {
               <span className="material-symbols-outlined" style={isActive(link.to) ? { fontVariationSettings: "'FILL' 1" } : {}}>
                 {link.icon}
               </span>
-              <span className="font-headline font-bold text-[10px] uppercase">{link.label.split(' ').pop()}</span>
+              <span className="font-headline font-bold text-[10px] uppercase">{link.label}</span>
             </Link>
           ))}
         </nav>

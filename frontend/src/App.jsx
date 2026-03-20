@@ -10,6 +10,7 @@ import MemberProfile from './components/MemberProfile';
 import Messaging from './components/Messaging';
 import ConversationView from './components/ConversationView';
 import AdminDashboard from './components/AdminDashboard';
+import MyProfile from './components/MyProfile';
 
 function PrivateRoute({ children }) {
   const { token } = useAuth();
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/members/:id" element={<PrivateRoute><MemberProfile /></PrivateRoute>} />
         <Route path="/messages" element={<PrivateRoute><Messaging /></PrivateRoute>} />
         <Route path="/messages/:id" element={<PrivateRoute><ConversationView /></PrivateRoute>} />
+        <Route path="/profile" element={<PrivateRoute><MyProfile /></PrivateRoute>} />
         <Route path="/admin" element={<PrivateRoute><AdminDashboard /></PrivateRoute>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
