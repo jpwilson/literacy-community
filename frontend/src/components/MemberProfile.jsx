@@ -60,9 +60,13 @@ export default function MemberProfile() {
         {/* Avatar */}
         <div className="relative">
           <div className="absolute -top-3 -left-3 w-full h-full bg-neo-pink-light border-4 border-neo-black z-0"></div>
-          <div className="relative z-10 w-40 h-40 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-5xl border-4 border-neo-black neo-shadow">
-            {initials}
-          </div>
+          {member.avatar_url ? (
+            <img src={member.avatar_url} alt={`${user.first_name} ${user.last_name}`} className="relative z-10 w-40 h-40 object-cover border-4 border-neo-black neo-shadow" />
+          ) : (
+            <div className="relative z-10 w-40 h-40 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-5xl border-4 border-neo-black neo-shadow">
+              {initials}
+            </div>
+          )}
           {member.years_in_education > 0 && (
             <div className="absolute -bottom-4 -right-4 bg-neo-cyan border-3 border-neo-black px-3 py-1 z-20 font-headline font-black uppercase text-xs neo-shadow-sm">
               {member.years_in_education}+ Yrs

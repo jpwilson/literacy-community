@@ -68,6 +68,9 @@ class MemberProfileSerializer(serializers.ModelSerializer):
         extra_kwargs = {"avatar": {"write_only": True, "required": False}}
 
     def get_avatar_url(self, obj):
+        # Prefer external URL (e.g. Unsplash) over uploaded file
+        if obj.avatar_url:
+            return obj.avatar_url
         if obj.avatar:
             request = self.context.get("request")
             if request:
@@ -80,10 +83,21 @@ class MemberProfileSummarySerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
     district = DistrictSummarySerializer(read_only=True)
     problem_statements = ProblemStatementSerializer(many=True, read_only=True)
+    avatar_url = serializers.SerializerMethodField()
 
     class Meta:
         model = MemberProfile
-        fields = ["id", "user", "district", "role_title", "problem_statements"]
+        fields = ["id", "user", "district", "role_title", "problem_statements", "avatar_url"]
+
+    def get_avatar_url(self, obj):
+        if obj.avatar_url:
+            return obj.avatar_url
+        if obj.avatar:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.avatar.url)
+            return obj.avatar.url
+        return None
 
 
 class RegisterSerializer(serializers.Serializer):

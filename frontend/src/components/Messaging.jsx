@@ -55,9 +55,13 @@ export default function Messaging() {
                 key={conv.id}
                 className="flex items-center gap-4 p-4 bg-white border-3 border-neo-black no-underline text-neo-black hover:no-underline hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#2d2f2f] transition-all neo-shadow-sm"
               >
-                <div className="w-12 h-12 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-lg border-3 border-neo-black flex-shrink-0">
-                  {initial}
-                </div>
+                {otherParticipants[0]?.avatar_url ? (
+                  <img src={otherParticipants[0].avatar_url} alt={displayName} className="w-12 h-12 object-cover border-3 border-neo-black flex-shrink-0" />
+                ) : (
+                  <div className="w-12 h-12 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-lg border-3 border-neo-black flex-shrink-0">
+                    {initial}
+                  </div>
+                )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-headline font-black text-base uppercase">{displayName}</span>

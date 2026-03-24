@@ -25,14 +25,24 @@ class ConversationSerializer(serializers.ModelSerializer):
         fields = ["id", "participants", "last_message", "unread_count", "created_at", "updated_at", "is_flagged"]
 
     def get_participants(self, obj):
-        return [
-            {
+        participants = []
+        for u in obj.participants.all():
+            avatar_url = None
+            if hasattr(u, 'profile'):
+                profile = u.profile
+                if profile.avatar_url:
+                    avatar_url = profile.avatar_url
+                elif profile.avatar:
+                    request = self.context.get("request")
+                    if request:
+                        avatar_url = request.build_absolute_uri(profile.avatar.url)
+            participants.append({
                 "id": u.id,
                 "username": u.username,
                 "full_name": u.get_full_name() or u.username,
-            }
-            for u in obj.participants.all()
-        ]
+                "avatar_url": avatar_url,
+            })
+        return participants
 
     def get_unread_count(self, obj):
         request = self.context.get("request")

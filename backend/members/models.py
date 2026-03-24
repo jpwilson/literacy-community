@@ -33,6 +33,7 @@ class MemberProfile(models.Model):
     )
     bio = models.TextField(blank=True)
     avatar = models.ImageField(upload_to="avatars/", null=True, blank=True)
+    avatar_url = models.URLField(max_length=500, blank=True, help_text="External avatar URL (e.g. Unsplash)")
     years_in_education = models.PositiveIntegerField(null=True, blank=True)
     phone = models.CharField(max_length=20, blank=True)
     problem_statements = models.ManyToManyField(

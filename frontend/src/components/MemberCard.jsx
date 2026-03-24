@@ -9,9 +9,13 @@ export default function MemberCard({ member, scores }) {
   return (
     <div className="neo-card hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0px_0px_#2d2f2f] transition-all">
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-12 h-12 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-lg border-3 border-neo-black flex-shrink-0">
-          {initials}
-        </div>
+        {member.avatar_url ? (
+          <img src={member.avatar_url} alt={`${user.first_name} ${user.last_name}`} className="w-12 h-12 object-cover border-3 border-neo-black flex-shrink-0" />
+        ) : (
+          <div className="w-12 h-12 bg-neo-pink text-white flex items-center justify-center font-headline font-black text-lg border-3 border-neo-black flex-shrink-0">
+            {initials}
+          </div>
+        )}
         <div>
           <h4 className="font-headline font-black text-lg uppercase leading-tight">
             <Link to={`/members/${member.id}`} className="text-neo-black no-underline hover:text-neo-pink-dark hover:no-underline">
